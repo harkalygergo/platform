@@ -1,5 +1,6 @@
 .claude
 .idea
+.openidea
 node_modules
 
 ###> symfony/framework-bundle ###
