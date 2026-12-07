@@ -151,6 +151,22 @@ class APIController extends PlatformController
                 $formFields = $form->getFields();
                 $dateTypesFormFields = $numberTypesFormFields = [];
                 foreach ($formFields as $formField) {
+
+                    // if $formField type is "text" and contains "@" or "http://" or "https://", exit from this case, this is a spam
+                    if ($formField->getType() === 'text') {
+                        $value = $parameters[$formField->getName()] ?? '';
+                        if (is_array($value)) {
+                            $value = implode(', ', $value);
+                        }
+
+                        if (preg_match('/@|https?:\/\//i', (string) $value)) {
+                            return $this->json([
+                                'status' => 'error',
+                                'message' => 'Invalid request',
+                            ]);
+                        }
+                    }
+
                     if ($formField->getType() === 'date') {
                         $dateTypesFormFields[] = $formField->getName();
                     }
