@@ -16,6 +16,12 @@ final class AddCookieOnResponseListener
         }
 
         $request = $event->getRequest();
+
+        // Session nélküli kérések (pl. OPTIONS preflight, stateless API) kihagyása
+        if (! $request->hasSession(true)) {
+            return;
+        }
+
         $session = $request->getSession();
         if (! $session || ! $session->has('just_logged_in')) {
             return;
