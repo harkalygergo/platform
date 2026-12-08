@@ -1,5 +1,5 @@
 # ⫹⫺ PLATFORM
-###### v2026.12.07.2
+###### v2026.12.08.1
 
 ![PLATFORM dashboard](/_docs/images/platform.png?raw=true "PLATFORM dashboard")
 
