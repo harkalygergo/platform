@@ -228,10 +228,6 @@ class APIController extends PlatformController
 
                 $fromAddress = $form->getInstance()->getName() . ' <' . $form->getInstance()->getEmail() . '>';
 
-                $this->sendMail($toAddresses,  $form->getName(), $emailBody, $fromAddress, $emailHTMLBody);
-
-                $successPageText = 'Köszönjük! Sikeres űrlap kitöltés.';
-
                 $formFill = new FormFill();
                 $formFill->setCreatedBy($instance->getOwner());
                 $formFill->setInstance($instance);
@@ -241,7 +237,9 @@ class APIController extends PlatformController
                 $em = $doctrine->getManager();
                 $em->persist($formFill);
                 $em->flush();
+                $successPageText = 'Köszönjük! Sikeres űrlap kitöltés.';
 
+                $this->sendMail($toAddresses,  $form->getName(), $emailBody, $fromAddress, $emailHTMLBody);
                 break;
             }
 
